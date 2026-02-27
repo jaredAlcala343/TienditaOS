@@ -1,0 +1,232 @@
+<UserControl x:Class="POSApp.Views.ReportesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource PrimaryBrush}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Date Filter Bar -->
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="📅 Desde:" VerticalAlignment="Center"
+                           Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,8,0"/>
+                <DatePicker Grid.Column="1" SelectedDate="{Binding FechaInicio}"
+                            Background="{StaticResource InputBrush}"
+                            Foreground="White" Margin="0,0,16,0" Width="140"/>
+
+                <TextBlock Grid.Column="2" Text="Hasta:" VerticalAlignment="Center"
+                           Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,8,0"/>
+                <DatePicker Grid.Column="3" SelectedDate="{Binding FechaFin}"
+                            Background="{StaticResource InputBrush}"
+                            Foreground="White" Margin="0,0,16,0" Width="140"/>
+
+                <Button Grid.Column="4" Content="Hoy" Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,6,0" Command="{Binding HoyCommand}"/>
+                <Button Grid.Column="5" Content="Semana" Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,6,0" Command="{Binding SemanaCommand}"/>
+                <Button Grid.Column="6" Content="Mes" Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,16,0" HorizontalAlignment="Left" Command="{Binding MesCommand}"/>
+
+                <Button Grid.Column="7" Content="🔍 Consultar" Style="{StaticResource PrimaryButton}"
+                        Margin="0,0,6,0" Command="{Binding ConsultarCommand}"/>
+                <Button Content="🖨 Imprimir" Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,6,0" Command="{Binding ImprimirReporteCommand}"/>
+                <Button Content="📄 Generar PDF" Style="{StaticResource SuccessButton}"
+                        Command="{Binding GenerarPdfReporteCommand}"/>
+            </Grid>
+        </Border>
+
+        <!-- KPI Cards -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Total Ventas -->
+            <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="💰 Total Ventas" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                    <TextBlock Text="{Binding TotalVentas, Converter={StaticResource CurrencyConverter}}"
+                               Foreground="{StaticResource SuccessBrush}" FontSize="24" FontWeight="Bold" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Número Ventas -->
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="4,0">
+                <StackPanel>
+                    <TextBlock Text="🧾 Número de Ventas" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                    <TextBlock Text="{Binding NumeroVentas}" Foreground="White"
+                               FontSize="24" FontWeight="Bold" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Ticket Promedio -->
+            <Border Grid.Column="2" Style="{StaticResource Card}" Margin="4,0">
+                <StackPanel>
+                    <TextBlock Text="📈 Ticket Promedio" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                    <TextBlock Text="{Binding TicketPromedio, Converter={StaticResource CurrencyConverter}}"
+                               Foreground="{StaticResource HighlightBrush}" FontSize="24" FontWeight="Bold" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Corte de Caja -->
+            <Border Grid.Column="3" Style="{StaticResource Card}" Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="🏧 Corte de Caja" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,4"/>
+                    <TextBlock Text="Fondo inicial:" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                    <TextBox Text="{Binding FondoInicialTexto, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBox}" Height="30" FontSize="13" Margin="0,4,0,6"/>
+                    <Button Content="Generar Corte" Style="{StaticResource SuccessButton}"
+                            Padding="8,4" FontSize="12"
+                            Command="{Binding GenerarCorteCommand}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Main Content: Tables -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Ventas por Día + Ventas detalle -->
+            <Grid Grid.Column="0" Margin="0,0,12,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Ventas por día -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="📅 Ventas por Día" Foreground="White"
+                                   FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding VentasPorDia}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Fecha" Binding="{Binding Fecha, StringFormat=dd/MM/yyyy}" Width="*"/>
+                                <DataGridTextColumn Header="Ventas" Binding="{Binding Cantidad}" Width="80"/>
+                                <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat=C2}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+
+                <!-- Historial de Ventas -->
+                <Border Grid.Row="1" Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="🧾 Historial de Ventas" Foreground="White"
+                                   FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding VentasDetalle}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Ticket" Binding="{Binding NumeroTicket}" Width="160"/>
+                                <DataGridTextColumn Header="Fecha" Binding="{Binding Fecha, StringFormat=dd/MM HH:mm}" Width="120"/>
+                                <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat=C2}" Width="100"/>
+                                <DataGridTextColumn Header="Pago" Binding="{Binding MetodoPago}" Width="100"/>
+                                <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Right: Top Products + Pago Methods -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Top Productos -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="🏆 Productos más vendidos" Foreground="White"
+                                   FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <ItemsControl Grid.Row="1" ItemsSource="{Binding ProductosTop}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#2A3F5F" CornerRadius="6" Margin="0,3" Padding="10,8">
+                                        <Grid>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Nombre}" Foreground="White"
+                                                           FontWeight="SemiBold" FontSize="13"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Foreground="{StaticResource TextSecondaryBrush}" FontSize="11">
+                                                    <Run Text="{Binding CantidadVendida}"/><Run Text=" unidades"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding TotalGenerado, StringFormat=C2}"
+                                                       Foreground="{StaticResource SuccessBrush}"
+                                                       FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+                <!-- Ventas por Método -->
+                <Border Grid.Row="1" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="💳 Por Método de Pago" Foreground="White"
+                                   FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <ItemsControl ItemsSource="{Binding VentasPorMetodo}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,4">
+                                        <TextBlock Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center">
+                                            <Run Text="{Binding Metodo}"/>
+                                            <Run Text=" (" Foreground="#888"/>
+                                            <Run Text="{Binding Cantidad}" Foreground="#888"/>
+                                            <Run Text=" ventas)" Foreground="#888"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Total, StringFormat=C2}"
+                                                   Foreground="White" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource SuccessBrush}"
+                                   FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

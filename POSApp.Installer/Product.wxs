@@ -1,0 +1,311 @@
+﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="POS System"
+           Manufacturer="Mi Empresa"
+           Version="1.0.0.0"
+           UpgradeCode="12345678-1234-1234-1234-123456789012"
+           Language="3082">
+
+    <MajorUpgrade DowngradeErrorMessage="Ya esta instalada una version mas nueva." />
+    <MediaTemplate EmbedCab="yes" />
+    <ui:WixUI Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLDIR" Name="POS System">
+        <Component Id="Comp_0001" Guid="{D6C921FD-E619-477D-9063-17CC285B39BD}">
+          <File Id="File_0001" Source="..\POSApp\bin\publish\ClosedXML.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0002" Guid="{9E507ABA-71F5-4804-AE24-E0D62DF9EB86}">
+          <File Id="File_0002" Source="..\POSApp\bin\publish\DocumentFormat.OpenXml.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0003" Guid="{2A05118B-83AD-4DEC-8C1F-135AAA08B764}">
+          <File Id="File_0003" Source="..\POSApp\bin\publish\ExcelNumberFormat.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0004" Guid="{CD8FFA78-D5E4-4089-B107-473B8D50DBB9}">
+          <File Id="File_0004" Source="..\POSApp\bin\publish\e_sqlite3.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0005" Guid="{E1F5DDC7-88A1-4909-9B2F-D4013494A844}">
+          <File Id="File_0005" Source="..\POSApp\bin\publish\Humanizer.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0006" Guid="{8C12439E-6592-417C-957F-CEFBBE20CFEA}">
+          <File Id="File_0006" Source="..\POSApp\bin\publish\Irony.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0007" Guid="{6B232306-2BFA-4D96-97B3-07400B1B7C72}">
+          <File Id="File_0007" Source="..\POSApp\bin\publish\Microsoft.Bcl.AsyncInterfaces.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0008" Guid="{066AC21D-F92C-4E66-ABF2-FBF26E5E6784}">
+          <File Id="File_0008" Source="..\POSApp\bin\publish\Microsoft.CodeAnalysis.CSharp.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0009" Guid="{731E6C82-C73D-4BE5-948C-2645260BDF1D}">
+          <File Id="File_0009" Source="..\POSApp\bin\publish\Microsoft.CodeAnalysis.CSharp.Workspaces.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0010" Guid="{725E5DB9-6273-4BE8-9524-EA1F3F379F89}">
+          <File Id="File_0010" Source="..\POSApp\bin\publish\Microsoft.CodeAnalysis.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0011" Guid="{CC692C50-DB3A-49E5-AF6D-BF57E6CD2B14}">
+          <File Id="File_0011" Source="..\POSApp\bin\publish\Microsoft.CodeAnalysis.Workspaces.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0012" Guid="{5D57AD67-92FB-4BCE-83A4-14121BEE01C0}">
+          <File Id="File_0012" Source="..\POSApp\bin\publish\Microsoft.Data.Sqlite.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0013" Guid="{F0592422-7F2C-4492-A7BD-E80E55ADC7DA}">
+          <File Id="File_0013" Source="..\POSApp\bin\publish\Microsoft.EntityFrameworkCore.Abstractions.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0014" Guid="{52EC8A00-B164-4AB4-998C-4655D5778E67}">
+          <File Id="File_0014" Source="..\POSApp\bin\publish\Microsoft.EntityFrameworkCore.Design.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0015" Guid="{1AD38DA4-C2DA-4A50-831C-4A5B24CBF79F}">
+          <File Id="File_0015" Source="..\POSApp\bin\publish\Microsoft.EntityFrameworkCore.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0016" Guid="{FB2C6FBA-74BF-4119-ABEB-7F5F44D87F3C}">
+          <File Id="File_0016" Source="..\POSApp\bin\publish\Microsoft.EntityFrameworkCore.Relational.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0017" Guid="{DE58DE54-4C61-493A-9B2A-F9FA115ED0AD}">
+          <File Id="File_0017" Source="..\POSApp\bin\publish\Microsoft.EntityFrameworkCore.Sqlite.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0018" Guid="{708BB314-B5BA-4A25-A326-B78DBBF0367B}">
+          <File Id="File_0018" Source="..\POSApp\bin\publish\Microsoft.Extensions.Caching.Abstractions.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0019" Guid="{D66DFF48-6C40-4CC0-B4A3-7504B9AF2102}">
+          <File Id="File_0019" Source="..\POSApp\bin\publish\Microsoft.Extensions.Caching.Memory.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0020" Guid="{2C88D946-321A-4B69-A099-45F9D83751CD}">
+          <File Id="File_0020" Source="..\POSApp\bin\publish\Microsoft.Extensions.Configuration.Abstractions.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0021" Guid="{3710B885-5C23-4B30-A7C9-F83A265FDC8F}">
+          <File Id="File_0021" Source="..\POSApp\bin\publish\Microsoft.Extensions.DependencyInjection.Abstractions.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0022" Guid="{2CF34C02-2041-4D8F-A33B-A5D032C258CA}">
+          <File Id="File_0022" Source="..\POSApp\bin\publish\Microsoft.Extensions.DependencyInjection.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0023" Guid="{58C85E86-6489-4804-BBDB-800EA02CE990}">
+          <File Id="File_0023" Source="..\POSApp\bin\publish\Microsoft.Extensions.DependencyModel.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0024" Guid="{07731B02-A2EA-49D1-9A5D-57E819DED959}">
+          <File Id="File_0024" Source="..\POSApp\bin\publish\Microsoft.Extensions.Logging.Abstractions.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0025" Guid="{A59BF1D9-2F43-4A42-8B7F-30B9DC134FC2}">
+          <File Id="File_0025" Source="..\POSApp\bin\publish\Microsoft.Extensions.Logging.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0026" Guid="{516A4F28-55AC-4D56-A7F3-6E45EC74192E}">
+          <File Id="File_0026" Source="..\POSApp\bin\publish\Microsoft.Extensions.Options.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0027" Guid="{C76AFB84-D78E-4E64-879E-50476D786A2C}">
+          <File Id="File_0027" Source="..\POSApp\bin\publish\Microsoft.Extensions.Primitives.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0028" Guid="{87FF8704-2D52-4A1C-9883-737B9FC87B48}">
+          <File Id="File_0028" Source="..\POSApp\bin\publish\Mono.TextTemplating.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0029" Guid="{26F62A58-FD83-477D-B78B-1DD971C9416B}">
+          <File Id="File_0029" Source="..\POSApp\bin\publish\POSApp.deps.json" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0030" Guid="{5F12D18F-47A1-4F03-857F-427B51F3926A}">
+          <File Id="File_0030" Source="..\POSApp\bin\publish\POSApp.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0031" Guid="{1FD36F8C-1A22-4F95-B446-2275D261383E}">
+          <File Id="File_0031" Source="..\POSApp\bin\publish\POSApp.exe" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0032" Guid="{68E9E281-776F-46FC-88DC-5822AAE70AAE}">
+          <File Id="File_0032" Source="..\POSApp\bin\publish\POSApp.pdb" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0033" Guid="{6AB94314-79F6-4B22-BC33-B42F42F87C20}">
+          <File Id="File_0033" Source="..\POSApp\bin\publish\POSApp.runtimeconfig.json" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0034" Guid="{544E863E-F183-4894-BDCB-E818C4B2F2C6}">
+          <File Id="File_0034" Source="..\POSApp\bin\publish\QuestPDF.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0035" Guid="{CCA0E2FA-CACF-4D20-AE9E-2ABB1800549C}">
+          <File Id="File_0035" Source="..\POSApp\bin\publish\QuestPdfSkia.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0036" Guid="{F5C8B62A-7155-4D70-9F2D-446B8539C4FB}">
+          <File Id="File_0036" Source="..\POSApp\bin\publish\SixLabors.Fonts.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0037" Guid="{36DF355B-2F4E-4A3D-AC33-E897E02CC633}">
+          <File Id="File_0037" Source="..\POSApp\bin\publish\SQLitePCLRaw.batteries_v2.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0038" Guid="{47B1D32E-F51A-459B-96BE-F15BEB9E9705}">
+          <File Id="File_0038" Source="..\POSApp\bin\publish\SQLitePCLRaw.core.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0039" Guid="{7446003A-216F-4BBF-9B83-D584DD08B48F}">
+          <File Id="File_0039" Source="..\POSApp\bin\publish\SQLitePCLRaw.provider.e_sqlite3.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0040" Guid="{0C1B4EB2-0B89-4BEC-A6A7-97C5DBB904D6}">
+          <File Id="File_0040" Source="..\POSApp\bin\publish\System.Composition.AttributedModel.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0041" Guid="{FB757AFA-B710-4A17-B7E6-72859E5FBDA1}">
+          <File Id="File_0041" Source="..\POSApp\bin\publish\System.Composition.Convention.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0042" Guid="{4FC41E08-E48B-4A98-B40C-49AC341D4C82}">
+          <File Id="File_0042" Source="..\POSApp\bin\publish\System.Composition.Hosting.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0043" Guid="{9A5C965F-0B01-4D02-8DF1-FA6C5544E2B2}">
+          <File Id="File_0043" Source="..\POSApp\bin\publish\System.Composition.Runtime.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0044" Guid="{612768F9-5DBB-4552-9D79-C1187CA19449}">
+          <File Id="File_0044" Source="..\POSApp\bin\publish\System.Composition.TypedParts.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0045" Guid="{5B40B054-E8F4-4B83-82E9-EC6CA27A98ED}">
+          <File Id="File_0045" Source="..\POSApp\bin\publish\System.IO.Pipelines.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="Comp_0046" Guid="{4F33C801-02F4-494F-8E90-337AE952DDDE}">
+          <File Id="File_0046" Source="..\POSApp\bin\publish\XLParser.dll" KeyPath="yes" />
+        </Component>
+        <Directory Id="Dir_LatoFont" Name="LatoFont">
+          <Component Id="Comp_0047" Guid="{3F9C6329-C211-4262-AC47-879588623651}">
+            <File Id="File_0047" Source="..\POSApp\bin\publish\LatoFont\Lato-Black.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0048" Guid="{AAF118C9-1A06-4521-BBA4-7664B8F6200A}">
+            <File Id="File_0048" Source="..\POSApp\bin\publish\LatoFont\Lato-BlackItalic.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0049" Guid="{2D5FE180-23E6-4833-8802-EEC1CACA8568}">
+            <File Id="File_0049" Source="..\POSApp\bin\publish\LatoFont\Lato-Bold.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0050" Guid="{3001739F-FF65-4342-BEAD-9C0B06B210A4}">
+            <File Id="File_0050" Source="..\POSApp\bin\publish\LatoFont\Lato-BoldItalic.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0051" Guid="{DF714B5E-91FE-42EA-9B0F-5FFCA5172DBB}">
+            <File Id="File_0051" Source="..\POSApp\bin\publish\LatoFont\Lato-ExtraBold.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0052" Guid="{EF2C7312-AA0C-44BE-BAE1-B617927734FB}">
+            <File Id="File_0052" Source="..\POSApp\bin\publish\LatoFont\Lato-ExtraBoldItalic.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0053" Guid="{8AB90C30-F8A2-4019-AD2F-23C61D443210}">
+            <File Id="File_0053" Source="..\POSApp\bin\publish\LatoFont\Lato-ExtraLight.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0054" Guid="{EBFA8C3F-8CD9-4E13-B28F-C7E58BCE41CB}">
+            <File Id="File_0054" Source="..\POSApp\bin\publish\LatoFont\Lato-ExtraLightItalic.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0055" Guid="{2740584C-3BA7-40EE-B53B-BE794F8C5E2F}">
+            <File Id="File_0055" Source="..\POSApp\bin\publish\LatoFont\Lato-Italic.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0056" Guid="{CEAFF764-4A6A-48AC-9056-C3F2DE788A5F}">
+            <File Id="File_0056" Source="..\POSApp\bin\publish\LatoFont\Lato-Light.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0057" Guid="{D450CBCF-9B40-4758-B98E-6539B6D97C40}">
+            <File Id="File_0057" Source="..\POSApp\bin\publish\LatoFont\Lato-LightItalic.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0058" Guid="{328683EC-B301-4CA0-BA4A-59DF6A2F9E35}">
+            <File Id="File_0058" Source="..\POSApp\bin\publish\LatoFont\Lato-Medium.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0059" Guid="{5A6DE189-F269-4CFE-A874-4425C40DA3E2}">
+            <File Id="File_0059" Source="..\POSApp\bin\publish\LatoFont\Lato-MediumItalic.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0060" Guid="{C3106743-89A2-489A-92A9-ED17CF6BAD2F}">
+            <File Id="File_0060" Source="..\POSApp\bin\publish\LatoFont\Lato-Regular.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0061" Guid="{3ED458CA-8B78-4E3F-82A6-4A92BE88EBF4}">
+            <File Id="File_0061" Source="..\POSApp\bin\publish\LatoFont\Lato-SemiBold.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0062" Guid="{8EF997FB-1616-4A59-A211-05DDCC442F25}">
+            <File Id="File_0062" Source="..\POSApp\bin\publish\LatoFont\Lato-SemiBoldItalic.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0063" Guid="{8A1A9442-FB58-429E-A487-656CCCC0355A}">
+            <File Id="File_0063" Source="..\POSApp\bin\publish\LatoFont\Lato-Thin.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0064" Guid="{29B69881-41D3-49C3-9A30-F819AA1CD6E8}">
+            <File Id="File_0064" Source="..\POSApp\bin\publish\LatoFont\Lato-ThinItalic.ttf" KeyPath="yes" />
+          </Component>
+          <Component Id="Comp_0065" Guid="{21515A01-06AF-4BFE-8AB9-71A2F2212676}">
+            <File Id="File_0065" Source="..\POSApp\bin\publish\LatoFont\OFL.txt" KeyPath="yes" />
+          </Component>
+        </Directory>
+
+        <Component Id="Comp_Shortcuts" Guid="{428CE43E-3A26-4A2B-97F7-490C3DF11801}">
+          <Shortcut Id="DesktopShortcut"
+                    Directory="DesktopFolder"
+                    Name="POS System"
+                    Target="[INSTALLDIR]POSApp.exe"
+                    WorkingDirectory="INSTALLDIR"
+                    Description="Sistema de Punto de Venta" />
+          <Shortcut Id="StartMenuShortcut"
+                    Directory="ProgramMenuFolder"
+                    Name="POS System"
+                    Target="[INSTALLDIR]POSApp.exe"
+                    WorkingDirectory="INSTALLDIR"
+                    Description="Sistema de Punto de Venta" />
+          <RegistryValue Root="HKCU"
+                         Key="Software\POSSystem"
+                         Name="installed"
+                         Type="integer"
+                         Value="1"
+                         KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="ProductFeature" Title="POS System" Level="1">
+      <ComponentRef Id="Comp_0001" />
+      <ComponentRef Id="Comp_0002" />
+      <ComponentRef Id="Comp_0003" />
+      <ComponentRef Id="Comp_0004" />
+      <ComponentRef Id="Comp_0005" />
+      <ComponentRef Id="Comp_0006" />
+      <ComponentRef Id="Comp_0007" />
+      <ComponentRef Id="Comp_0008" />
+      <ComponentRef Id="Comp_0009" />
+      <ComponentRef Id="Comp_0010" />
+      <ComponentRef Id="Comp_0011" />
+      <ComponentRef Id="Comp_0012" />
+      <ComponentRef Id="Comp_0013" />
+      <ComponentRef Id="Comp_0014" />
+      <ComponentRef Id="Comp_0015" />
+      <ComponentRef Id="Comp_0016" />
+      <ComponentRef Id="Comp_0017" />
+      <ComponentRef Id="Comp_0018" />
+      <ComponentRef Id="Comp_0019" />
+      <ComponentRef Id="Comp_0020" />
+      <ComponentRef Id="Comp_0021" />
+      <ComponentRef Id="Comp_0022" />
+      <ComponentRef Id="Comp_0023" />
+      <ComponentRef Id="Comp_0024" />
+      <ComponentRef Id="Comp_0025" />
+      <ComponentRef Id="Comp_0026" />
+      <ComponentRef Id="Comp_0027" />
+      <ComponentRef Id="Comp_0028" />
+      <ComponentRef Id="Comp_0029" />
+      <ComponentRef Id="Comp_0030" />
+      <ComponentRef Id="Comp_0031" />
+      <ComponentRef Id="Comp_0032" />
+      <ComponentRef Id="Comp_0033" />
+      <ComponentRef Id="Comp_0034" />
+      <ComponentRef Id="Comp_0035" />
+      <ComponentRef Id="Comp_0036" />
+      <ComponentRef Id="Comp_0037" />
+      <ComponentRef Id="Comp_0038" />
+      <ComponentRef Id="Comp_0039" />
+      <ComponentRef Id="Comp_0040" />
+      <ComponentRef Id="Comp_0041" />
+      <ComponentRef Id="Comp_0042" />
+      <ComponentRef Id="Comp_0043" />
+      <ComponentRef Id="Comp_0044" />
+      <ComponentRef Id="Comp_0045" />
+      <ComponentRef Id="Comp_0046" />
+      <ComponentRef Id="Comp_0047" />
+      <ComponentRef Id="Comp_0048" />
+      <ComponentRef Id="Comp_0049" />
+      <ComponentRef Id="Comp_0050" />
+      <ComponentRef Id="Comp_0051" />
+      <ComponentRef Id="Comp_0052" />
+      <ComponentRef Id="Comp_0053" />
+      <ComponentRef Id="Comp_0054" />
+      <ComponentRef Id="Comp_0055" />
+      <ComponentRef Id="Comp_0056" />
+      <ComponentRef Id="Comp_0057" />
+      <ComponentRef Id="Comp_0058" />
+      <ComponentRef Id="Comp_0059" />
+      <ComponentRef Id="Comp_0060" />
+      <ComponentRef Id="Comp_0061" />
+      <ComponentRef Id="Comp_0062" />
+      <ComponentRef Id="Comp_0063" />
+      <ComponentRef Id="Comp_0064" />
+      <ComponentRef Id="Comp_0065" />
+      <ComponentRef Id="Comp_Shortcuts" />
+
+    </Feature>
+
+  </Package>
+</Wix>

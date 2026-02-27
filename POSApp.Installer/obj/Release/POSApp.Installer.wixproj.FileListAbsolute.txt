@@ -1,0 +1,6 @@
+C:\Users\jalca\Downloads\POSFinal\POSApp.Installer\bin\Release\POSApp_Setup.msi
+C:\Users\jalca\Downloads\POSFinal\POSApp.Installer\bin\Release\POSApp_Setup.wixpdb
+C:\Users\jalca\Downloads\POSFinal\POSApp.Installer\obj\Release\POSApp.Installer.wixproj.CoreCompileInputs.cache
+C:\Users\jalca\Downloads\POSFinal\POSApp.Installer\obj\Release\POSApp_Setup.msi
+C:\Users\jalca\Downloads\POSFinal\POSApp.Installer\obj\Release\POSApp_Setup.wixpdb
+C:\Users\jalca\Downloads\POSFinal\POSApp.Installer\obj\Release\POSApp.Installer.wixproj.BindTracking-neutral.txt

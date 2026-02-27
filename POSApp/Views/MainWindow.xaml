@@ -1,0 +1,69 @@
+<Window x:Class="POSApp.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:POSApp.Views"
+        Title="🛒 POS System" Height="800" Width="1280"
+        MinHeight="700" MinWidth="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PrimaryBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Bar -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBrush}">
+            <Grid Margin="20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo / Nombre negocio -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🛒" FontSize="28" VerticalAlignment="Center"/>
+                    <TextBlock Text=" POS System" Foreground="White" FontSize="20"
+                               FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Navigation Tabs -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button Content="💰  Ventas"     Style="{StaticResource PrimaryButton}"
+                            Margin="5,0" Tag="0" Click="NavButton_Click"/>
+                    <Button Content="📦  Inventario" Style="{StaticResource SecondaryButton}"
+                            Margin="5,0" Tag="1" Click="NavButton_Click"/>
+                    <Button Content="📊  Reportes"   Style="{StaticResource SecondaryButton}"
+                            Margin="5,0" Tag="2" Click="NavButton_Click"/>
+                    <Button Content="⚙️  Configuración" Style="{StaticResource SecondaryButton}"
+                            Margin="5,0" Tag="3" Click="NavButton_Click"/>
+                </StackPanel>
+
+                <!-- Clock -->
+                <TextBlock Grid.Column="2" Text="{Binding FechaHora}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           VerticalAlignment="Center" FontSize="13"/>
+            </Grid>
+        </Border>
+
+        <!-- Content Area -->
+        <Grid Grid.Row="1">
+            <TabControl x:Name="MainTabControl" SelectedIndex="{Binding TabSeleccionado}"
+                        Background="Transparent" BorderThickness="0">
+                <TabControl.Template>
+                    <ControlTemplate TargetType="TabControl">
+                        <ContentPresenter ContentSource="SelectedContent"/>
+                    </ControlTemplate>
+                </TabControl.Template>
+
+                <TabItem><views:VentaView       DataContext="{Binding VentaVM}"/></TabItem>
+                <TabItem><views:InventarioView  DataContext="{Binding InventarioVM}"/></TabItem>
+                <TabItem><views:ReportesView    DataContext="{Binding ReportesVM}"/></TabItem>
+                <TabItem><views:ConfigNegocioView DataContext="{Binding ConfigVM}"/></TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
+</Window>
